@@ -332,7 +332,13 @@ public extension UIView {
             activityView.layer.shadowOffset = style.shadowOffset
         }
         
-        let activityIndicatorView = UIActivityIndicatorView(style: .whiteLarge)
+        let activityIndicatorStyle: UIActivityIndicatorView.Style
+        if #available(iOS 13.0, *) {
+            activityIndicatorStyle = .large
+        } else {
+            activityIndicatorStyle = .whiteLarge
+        }
+        let activityIndicatorView = UIActivityIndicatorView(style: activityIndicatorStyle)
         activityIndicatorView.center = CGPoint(x: activityView.bounds.size.width / 2.0, y: activityView.bounds.size.height / 2.0)
         activityView.addSubview(activityIndicatorView)
         activityIndicatorView.color = style.activityIndicatorColor
